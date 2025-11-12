@@ -13,13 +13,13 @@ public class Scanner {
 
     public char peek() {
         if(pos >= input.length()) {
-            throw new RuntimeException("Expected char, but got EOF");
+            throw new RuntimeException("Expected char, but found EOF");
         }
         return input.charAt(pos);
     }
     public char next() {
         if(pos > input.length()) {
-            throw new RuntimeException("Expected char, but got EOF");
+            throw new RuntimeException("Expected char, but found EOF");
         }
         char ch = input.charAt(pos++);
         isNewLine = (ch == '\n');
