@@ -27,10 +27,8 @@ public class Lexer {
     private void skipComment() {
         while(!s.eof()) {
             var ch = s.peek();
-            if( ch != '\r' || ch != '\n') {
-                s.next();
-            }
-            else {break;}
+            if(ch == '\n' || ch == '\r') break;
+            s.next();
         }
     }
 
@@ -100,7 +98,7 @@ public class Lexer {
             return new Token(TokenType.INDENT, spaces);
         }
         skipSpaces();
-        if(s.peek() == '#') skipComment();
+        if(!s.eof() && s.peek() == '#') skipComment();
         var ch = s.peek();
         if (ch == ':') return makeSimpleToken(TokenType.COLON);
         if (ch == '-') return makeSimpleToken(TokenType.DASH);
@@ -111,13 +109,13 @@ public class Lexer {
         }
         if (ch == '"' || ch == '\'') {
             var str = readString();
-            return (lastWasColon() ? new Token(TokenType.VALUE, str) : new Token(TokenType.KEY, str));
+            return (s.nextNonSpaceCharIsColon() ? new Token(TokenType.KEY, str) : new Token(TokenType.VALUE, str));
         }
         if (Character.isLetter(ch) || Character.isDigit(ch)
                 || ch == '.'
                 || ch == '~'
                 || ch == '_') {
-            return (lastWasColon() ? makeValueToken() : makeKeyToken());
+            return (s.nextNonSpaceCharIsColon() ? makeKeyToken() : makeValueToken());
         }
         throw new RuntimeException("Unexpected char: " + ch);
     }

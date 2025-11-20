@@ -28,4 +28,12 @@ public class Scanner {
     public boolean eof() {
         return input.length() == pos;
     }
+    public boolean eof(int n) {
+        return input.length() + n == pos;
+    }
+    public boolean nextNonSpaceCharIsColon() {
+        int i = pos;
+        while (i < input.length() && input.charAt(i) != '\n' && input.charAt(i) != ':') i++;
+        return i < input.length() && input.charAt(i) == ':';
+    }
 }

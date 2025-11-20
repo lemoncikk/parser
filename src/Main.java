@@ -7,8 +7,8 @@ public class Main {
         String file = Files.readString(Path.of("main.yaml"));
         var lex = new Lexer(file);
         var tokens = lex.tokineze();
-        for (Token token : tokens) {
-            System.out.println(token);
-        }
+        var parser = new Parser(tokens);
+        var obj = parser.parse();
+        System.out.println("Абоба");
     }
 }
