@@ -52,7 +52,12 @@ public class Parser {
             if(t.type() == TokenType.INDENT) {
                 currentIndent = (int)t.value();
                 next();
-            } else break;
+            } else if ( currentPos >= 1 && tokens.get(currentPos-1).type() == TokenType.EOL) {
+                currentIndent = 0;
+                break;
+            } else {
+                break;
+            }
         }
     }
 
@@ -62,7 +67,7 @@ public class Parser {
         if(eof()) return null;
         var t = peek();
         return switch (t.type()) {
-            case TokenType.VALUE -> next();
+            case TokenType.VALUE -> next().value().toString();
             case TokenType.DASH -> parseList(currentIndent);
             case TokenType.KEY -> parseMap(currentIndent);
             default -> throw new RuntimeException("Unexpected token" + t.type());
